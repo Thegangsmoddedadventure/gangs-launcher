@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://minotar.net https://crafatar.com; style-src 'self' 'unsafe-inline'">
+<title>Gangs Launcher</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<aside>
+  <img class="logo" src="../assets/gangs-logo.webp" alt="The Gangs logo">
+  <h1>The Gangs</h1><p class="sub">Modded Adventure</p>
+  <nav id="nav">
+    <button data-tab="home" class="active">Home</button>
+    <button data-tab="updates">Updates</button>
+    <button data-tab="skin">Skin Editor</button>
+    <button data-tab="kits">Kits</button>
+    <button data-tab="mods">Mods</button>
+    <button data-tab="settings">Settings</button>
+    <button data-tab="help">Help</button>
+  </nav>
+  <div class="account" id="accountBox">
+    <div class="accountRow">
+      <canvas id="accountFace" width="8" height="8" hidden
+        aria-label="Your Minecraft face"></canvas>
+      <div class="accountInfo">
+        <p id="accountName">Not logged in</p>
+        <button id="loginBtn">Log in with Microsoft</button>
+        <button id="logoutBtn" hidden>Log out</button>
+      </div>
+    </div>
+    <p class="warn" id="loginWarn"></p>
+  </div>
+  <p class="sub" id="launcherVersion">Gangs Launcher</p>
+</aside>
+<main>
+  <section id="tab-home" class="tab active">
+    <div class="hero">
+      <img src="../assets/wallpaper.png" alt="The Gangs Modded Adventure wallpaper">
+      <div class="heroBar">
+        <div><strong id="packName">The Gangs Modded Adventure</strong><br>
+        <span id="packMeta">Fabric 1.20.1 · Server tgma.dedimc.io</span></div>
+        <button id="playBtn" class="play" data-tooltip="Launch Minecraft to the main menu — play singleplayer or choose a server yourself."
+          aria-label="Play — launch Minecraft to the main menu, play singleplayer or choose a server yourself">▶ PLAY</button>
+        <button id="joinBtn" class="join" data-tooltip="Launch Minecraft and connect with the Gang's server directly, skipping menus."
+          aria-label="Direct Connection — launch Minecraft and connect with the Gang's server directly, skipping menus">Direct Connection</button>
+        <button id="installBtn">Install / Update</button>
+      </div>
+    </div>
+    <div class="card">
+      <div id="progressWrap" hidden><p id="progressText"></p><div class="bar"><div id="progressBar"></div></div></div>
+      <p id="status">Log in, install/update the pack, then Play. Java 17 is handled automatically.</p>
+      <p id="javaStatus"></p>
+      <p id="updateStatus"></p>
+    </div>
+    <div class="card"><h2>Latest update</h2><p id="latestUpdate">Checking GitHub…</p>
+      <button data-goto="updates">See all updates</button></div>
+  </section>
+
+  <section id="tab-updates" class="tab"><h2>Recent updates</h2>
+    <p id="updatesMeta"></p><div id="updatesList"></div>
+    <button id="refreshUpdates">Refresh</button></section>
+
+  <section id="tab-skin" class="tab"><h2>Skin Editor</h2>
+    <p class="sub skinIntro">Authentic Minecraft 64×64 skin template — exact template regions, pixel-perfect
+      painting, no smoothing or rescaling. Colours you pick, sample, import and export are the exact
+      pixels that go into the PNG.</p>
+    <div class="skinGrid">
+      <div class="card">
+        <canvas id="skinCanvas" width="512" height="512" aria-label="64 by 64 Minecraft skin template editor"></canvas>
+        <p id="skinHover" class="skinMeta">Hover the template to see the body part and face.</p>
+        <div class="tools">
+          <input type="color" id="color" value="#7b3fe4" aria-label="Colour">
+          <input type="text" id="colorHex" value="#7B3FE4" maxlength="7" spellcheck="false" aria-label="Hex colour">
+          <label class="inline">Opacity <input type="range" id="colorAlpha" min="0" max="255" value="255">
+            <span id="colorAlphaVal">255</span></label>
+          <span id="colorReadout" class="skinMeta"></span>
+        </div>
+        <div id="skinPalette" class="palette" aria-label="Minecraft dye colours and Gang colours"></div>
+        <div class="tools">
+          <button data-tool="brush" class="tool active">Brush</button>
+          <button data-tool="fill" class="tool">Fill</button>
+          <button data-tool="erase" class="tool">Erase</button>
+          <button data-tool="pick" class="tool">Eyedropper</button>
+          <button id="skinUndo">Undo</button>
+          <button id="skinRedo">Redo</button>
+          <label class="inline"><input type="checkbox" id="mirror"> Mirror limbs</label>
+          <label class="inline"><input type="checkbox" id="showGuides" checked> Template guides</label>
+        </div>
+        <div class="tools">
+          <button id="loadMySkin">Load my current skin</button>
+          <button id="presetBlank">Blank template</button>
+          <label class="fileBtn">Import PNG<input type="file" id="importSkin" accept="image/png" hidden></label>
+          <button id="exportSkin">Export 64×64 PNG</button>
+        </div>
+        <p class="skinMeta">Import accepts an exact 64×64 skin unchanged, or a legacy 64×32 skin
+          converted to the modern layout. Other sizes are rejected rather than rescaled.</p>
+      </div>
+      <div class="card"><h3>Preview (front / back)</h3>
+        <canvas id="previewCanvas" width="256" height="256"></canvas>
+        <label>Model <select id="variant">
+          <option value="classic">Classic (4px arms)</option>
+          <option value="slim">Slim (3px arms)</option></select></label>
+        <label class="inline"><input type="checkbox" id="showOverlay" checked>
+          Show overlay layer (hat / jacket / sleeves / pants)</label>
+        <button id="uploadSkin" class="play uploadSkinBtn"
+          data-tooltip="Replaces the skin on your Minecraft account via the official Minecraft Services API. Everyone in-game will see this new skin; it may take a moment or a relog to show. Your old skin is not saved unless you save it in the Skin Swapper below first."
+          aria-label="Upload to Minecraft, replace my current skin. Replaces the skin on your Minecraft account via the official Minecraft Services API. Everyone in-game will see this new skin; it may take a moment or a relog to show. Your old skin is not saved unless you save it in the Skin Swapper below first.">Upload to Minecraft (replace my current skin)</button>
+        <p class="skinMeta">This replaces the skin on your Minecraft account — everyone in-game
+          will see the new skin (it may take a moment or a relog to show). Your old skin is
+          <strong>not</strong> saved automatically: save it in the Skin Swapper below first if
+          you want to swap back.</p>
+        <p id="skinStatus">Log in to load your current skin.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Skin Swapper</h3>
+      <p class="skinMeta">Save skins you make or already have, then hot-swap between them.
+        <strong>Apply to Minecraft</strong> replaces the skin on your Minecraft account right
+        away — everyone in-game will see it. Saved skins live only on this PC.</p>
+      <div class="tools">
+        <input type="text" id="saveSkinName" maxlength="48" placeholder="Name for this skin (e.g. Battle skin)"
+          aria-label="Name for saved skin">
+        <button id="saveSkinToLibrary">Save current skin</button>
+        <label class="fileBtn">Import PNG(s) to library
+          <input type="file" id="importSkinsToLibrary" accept="image/png" multiple hidden></label>
+      </div>
+      <p id="skinLibraryStatus" class="skinMeta"></p>
+      <div id="skinLibrary" class="skinLibrary"></div>
+    </div></section>
+
+  <section id="tab-kits" class="tab"><h2>Kits</h2>
+    <p id="kitsMessage">Checking your kits…</p><div id="kitsList" class="kits"></div>
+    <p class="sub">Kits are claimed in-game on tgma.dedimc.io. The launcher only shows availability.</p>
+    <button id="refreshKits">Refresh</button></section>
+
+  <section id="tab-mods" class="tab"><h2>Mods</h2><p id="modsMessage"></p>
+    <ul id="modsList"></ul><button id="refreshMods">Refresh</button></section>
+
+  <section id="tab-settings" class="tab"><h2>Settings</h2>
+    <div class="card">
+      <label>RAM: <span id="ramVal">4</span> GB
+        <input type="range" id="ram" min="2" max="16" step="1" value="4"></label>
+      <label>Java path (blank = automatic Java 17)<input type="text" id="javaPath" placeholder="Leave blank — automatic. Or a Java 17 java.exe"></label>
+      <p>Automatic means: your PC's Java 17 if it has one, otherwise the launcher downloads a portable Java 17 (about 42 MB, one time) into its own folder. No system install, and any other Java on your PC is left untouched. Minecraft 1.20.1 needs Java 17 exactly — newer Java crashes mods.</p>
+      <button id="downloadJava">Download Java 17 runtime now</button>
+      <p id="javaDownloadStatus"></p>
+      <label>Kits API URL (blank = built-in Gangs server)<input type="text" id="kitsApiUrl" placeholder="http://tgma.dedimc.io:25598/kits"></label>
+      <p>Read-only kit availability. The launcher sends only your Minecraft UUID — no password, token, or claim request.</p>
+      <p>Server: <strong>tgma.dedimc.io</strong></p>
+      <p>Instance folder: <span id="instanceDir"></span></p>
+      <button id="openInstance">Open instance folder</button>
+      <p>Add your own content — drop files in, then restart Minecraft:</p>
+      <button id="openShaders">Open Shaderpacks folder</button>
+      <button id="openSchematics">Open Schematics folder</button>
+      <button id="openResourcepacks">Open Resourcepacks folder</button>
+      <button id="saveSettings" class="play">Save settings</button>
+      <p id="settingsStatus"></p>
+      <p>Launcher version: <strong id="settingsLauncherVersion"></strong></p>
+      <p>The launcher updates itself: it checks for a new version on startup,
+        downloads it in the background, and asks before restarting. Choosing
+        Later installs it when you close the launcher. Windows may show a
+        SmartScreen warning during the update install because the installer
+        is unsigned — More info, then Run anyway.</p>
+      <button id="checkLauncherUpdate">Check for launcher updates</button>
+      <p id="settingsUpdateStatus"></p>
+    </div></section>
+
+  <section id="tab-help" class="tab"><h2>Help / Logs</h2>
+    <div class="card">
+      <p>1. Log in with Microsoft. 2. Install / Update. 3. PLAY for the Minecraft main menu, or Direct Connection to go straight into tgma.dedimc.io.</p>
+      <p>Needs Minecraft Java Edition. Java 17 is handled automatically: if this PC has no Java 17 (or has a newer Java, which crashes 1.20.1 mods), the launcher downloads a portable Java 17 into its own folder on first launch — about 42 MB, one time, no system install.</p>
+      <p>Launcher version: <strong id="helpLauncherVersion"></strong> — include this when reporting a bug.</p>
+      <button id="javaLink">Get Java 17 yourself (Adoptium, optional)</button>
+      <button id="refreshLogs">Refresh logs</button>
+      <pre id="logs"></pre>
+    </div></section>
+</main>
+<div id="gangModalOverlay" hidden>
+  <div class="gangModal" role="dialog" aria-modal="true" aria-labelledby="gangModalTitle" aria-describedby="gangModalBody">
+    <div class="gangModalHead">
+      <img src="../assets/gangs-logo.webp" alt="">
+      <div>
+        <p class="gangModalEyebrow">The Gangs Modded Adventure</p>
+        <h2 id="gangModalTitle"></h2>
+      </div>
+    </div>
+    <p id="gangModalBody"></p>
+    <div class="gangModalActions">
+      <button id="gangModalCancel" type="button">Not yet</button>
+      <button id="gangModalConfirm" type="button" class="play">OK</button>
+    </div>
+  </div>
+</div>
+<script src="renderer.js"></script>
+</body></html>

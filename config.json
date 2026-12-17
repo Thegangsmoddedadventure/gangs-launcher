@@ -1,0 +1,12 @@
+{
+  "packName": "The Gangs Modded Adventure",
+  "minecraftVersion": "1.20.1",
+  "fabricLoaderVersion": "0.19.5",
+  "serverAddress": "tgma.dedimc.io",
+  "installerUrl": "https://moelotusdead6-spec.github.io/the-gangs-modpack/artifacts/The-Gangs-Modpack-Installer.zip",
+  "packwizUrl": "https://moelotusdead6-spec.github.io/the-gangs-modpack/pack.toml",
+  "githubRepo": "Moelotusdead6-spec/the-gangs-modpack",
+  "kitsApiUrl": "",
+  "microsoftClientId": "",
+  "javaDownloadUrl": "https://adoptium.net/temurin/releases/?version=17"
+}
